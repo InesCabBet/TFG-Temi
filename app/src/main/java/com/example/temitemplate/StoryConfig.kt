@@ -58,8 +58,8 @@ data class StoryConfig (
     val timeoutF4: String,
     val checkF4: String,
     @DrawableRes val orderedF4: Int,
-    val finalF4: String,
-    @DrawableRes val finalbackground: Int
+    @DrawableRes val finalbackground: Int,
+    val finalF4: String
 )
 
 /**

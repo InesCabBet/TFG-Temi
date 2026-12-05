@@ -28,6 +28,7 @@ object Story2 {
           " Sin embargo, encuentran cosas extrañas cerca de la playa, pero nadie sabe qué significan.  \n" +
           "La expedición tendrá que investigar los alrededores y reunir todas las pistas posibles. ¡Ayúdalos!\n"
       ),
+      // FASE 2 -> Interaction
       backgroundF2 = R.drawable.isla_perdida,
       instructionsF2 = "Explora la playa, hay 3 elementos que podrían ayudarnos a encontrar el observatorio. Toca la pantalla para encontrar cada uno e investigar las pistas.",
       clues = listOF (
@@ -51,5 +52,39 @@ object Story2 {
             x = 0.97f, y = 0.55f
           ),
       )
+      questionF2 = "Ahora que hemos encontrado las tres pistas, ¿cuál crees que nos puede ayudar más a encontrar el observatorio?",
+      answerF2 =  "¡Buena observación! Cada descubrimiento puede ayudarnos a encontrar el camino.",
+      timeoutF2 = "Vamos a repasar lo que hemos encontrado",
+      // FASE 3 -> Narration
+      backgroundF3 = R.drawable.bosque,
+      narrationF3 = listOf (
+          "Nuestro equipo ha conseguido reunir las tres pistas. Ahora tenemos que averiguar cómo utilizarlas para llegar al observatorio.\n" +
+          "Daniel observa el fragmento de mapa y descubre que representa una parte de la isla que no aparece en los mapas actuales. " +
+          "Se ve un pequeño puente que conecta dos zonas del bosque.\n" +
+          "Laura examina el símbolo del árbol. Su orientación coincide con la dirección que aparece en el fragmento de mapa. " +
+          "Parece que ambas pistas señalan hacia el mismo lugar.\n" +
+          "Después, Alex lee con atención la inscripción de la piedra. " +
+          "Aunque esté un poco desgastado, consigue interpretar un mensaje que habla de un camino que debe seguirse en un orden concreto.\n" +
+          "El equipo decide avanzar hacia el interior de la isla. Tras caminar durante un rato, encuentran el puente que aparecía en el mapa. " +
+          "Está bastante deteriorado y algunas de sus partes parecen inestables." +
+          "Al otro lado se distingue un sendero que sube hacia lo alto de la montaña. " +
+          "Laura cree que debe ser el camino al observatorio.\n" +
+          "Pero antes de cruzar, los exploradores necesitan organizarse.\n"
+      ),
+      backgroundF4 = R.drawable.bosque_azul,
+      instructionsF4 = "Tenemos que preparar nuestra expedición. " +
+              "Arrastra las tres tarjetas para colocar los pasos en el orden que consideres correcto",
+      // Correct order -> the main will show them in random order
+      widgets = listOf (
+          Widget("Cuerda", R.drawable.h2_carta_cuerda),     // 1º asegurar el puente
+          Widget("Linterna", R.drawable.h2_carta_linterna), // 2º iluminar el sendero
+          Widget("Brújula", R.drawable.h2_carta_brujula)    // 3º orientarse
+      ),
+      questionF4 = "¿Que crees que encontraremos al otro lado del puente?",
+      answerF4 = "¡Seguro que sí! Vamos a organizar y comprobar juntas los pasos",
+      checkF4 = "Primero aseguramos el puente con la cuerda, luego usamos la linterna para iluminar el sendero y finalmente consultamos la brújula para seguir la dirección correcta.",
+      orderedF4 = R.drawable.h2_result,
+      finalbackground = R.drawable.h2_final
+      finalF4 =  "Lo hemos conseguido. El equipo ha conseguido llegar al observatorio. Enhorabuena, hemos descubierto los secretos de la isla."
     )
 }
