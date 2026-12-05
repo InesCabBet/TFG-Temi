@@ -1,17 +1,17 @@
 /**
- * PROJECT: TGF TEMI
+ * PROJECT: TGF-TEMI
  * @author Inés Cabrera Betancor
- * @start_date: 28 NOV 2026
- * @finish_date:
+ * @start_date 28 NOV 2026
+ * @finish_date
  * @brief STORY 1 -> THE MISTERY OF BLACKWOOD'S MANSION
  * In this file we have the configuration of texts and images of all fases of the
  * experiment and where the clues/widgets are on the screen.
  * Keep in mind images are called using R.drawable.name and are located on the
- * app/src/main/res/drwable/ folder
+ * app/src/main/res/drawable/ folder
  */
 package com.example.temitemplate
 
-object Historia1 {
+object Story1 {
     val config = StoryConfig (
         backgroundF1 = R.drawable.h1_f1,
         narrationF1 = listOf (
