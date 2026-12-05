@@ -1,8 +1,8 @@
 /**
  * PROJECT -> TFG TEMI
  * @author Inés Cabrera Betancor
- * @start_date: 05 DEC 2026
- * @finish_date:
+ * @start_date: 24 NOV 2026
+ * @finish_date: 26 NOV 2026
  * @brief This file contains the class StoryConfig that defines all the
  * things a Story must have. Then in files story 1 and 2 we define the
  * actual storys that will be projected on Temi
