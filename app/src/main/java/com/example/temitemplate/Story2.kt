@@ -24,9 +24,32 @@ object Story2 {
           "Laura, ella es la guía, conoce muy bien la naturaleza y sabe orientarse en lugares desconocidos.\n" +
           "Daniel el cartógrafo del equipo, estudia mapas y descubre rutas que permitan avanzar sin perderse.\n" +
           "Alex es el historiador, es curioso, valiente y siempre está dispuesto a investigar lugares nuevos\n" +
-          "Al llegar a la isla, los tres descubren que el camino hacia el observatorio no aparece en los mapas actuales. Sin embargo, encuentran cosas extrañas cerca de la playa, pero nadie sabe qué significan.  \n" +
+          "Al llegar a la isla, los tres descubren que el camino hacia el observatorio no aparece en los mapas actuales." +
+          " Sin embargo, encuentran cosas extrañas cerca de la playa, pero nadie sabe qué significan.  \n" +
           "La expedición tendrá que investigar los alrededores y reunir todas las pistas posibles. ¡Ayúdalos!\n"
       ),
-      backgroundF2 =
+      backgroundF2 = R.drawable.isla_perdida,
+      instructionsF2 = "Explora la playa, hay 3 elementos que podrían ayudarnos a encontrar el observatorio. Toca la pantalla para encontrar cada uno e investigar las pistas.",
+      clues = listOF (
+          Clue(
+            label = "Mapa",
+            image = R.drawable.mapa,
+            popup = "Es un mapa escondido. Muestra una parte del terreno y la ubicación aproximada del puente.",
+            x = 0.06f, y = 0.70f // En caso de que lo dibuje fuera abrir en paint y mirar pixeles y dividir por la
+            // dimension de ña imagen (960x540) oner el cursor encima de la imagen y te sale ej:29,387
+          ),
+          Clue (
+            label = "Piedra",
+            image = R.drawable.piedra,
+            popup = "La inscripción contiene una referencia a la antigua ruta.",
+            x = 0.85f, y = 0.66f
+          ),
+          Clue(
+            label = "Árbol",
+            image = R.drawable.flecha_arbol,
+            popup = "El símbolo señala hacia el interior de la isla.",
+            x = 0.97f, y = 0.55f
+          ),
+      )
     )
 }
