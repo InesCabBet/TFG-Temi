@@ -84,7 +84,7 @@ object Story2 {
       answerF4 = "¡Seguro que sí! Vamos a organizar y comprobar juntas los pasos",
       checkF4 = "Primero aseguramos el puente con la cuerda, luego usamos la linterna para iluminar el sendero y finalmente consultamos la brújula para seguir la dirección correcta.",
       orderedF4 = R.drawable.h2_result,
-      finalbackground = R.drawable.h2_final
+      finalbackground = R.drawable.final_h2
       finalF4 =  "Lo hemos conseguido. El equipo ha conseguido llegar al observatorio. Enhorabuena, hemos descubierto los secretos de la isla."
     )
 }
