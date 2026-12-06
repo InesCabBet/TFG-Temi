@@ -97,4 +97,67 @@ class StoryActivity : TemiActivity() {
     private val orderCompleted = CompletableDeferred<Unit>()
     private var dragEnabled = false
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        storyKey = intent.getStringExtra(EXTRA_STORY) ? : "H2"
+        nextStory = intent.getStringExtra(EXTRA_NEXT)
+        participant = intent.getStringExtra(EXTRA_PARTICIPANT) ? : "P00"
+        order = intent.getStringExtra(EXTRA_ORDER) ?: "?"
+        position = intent.getIntExtra(EXTRA_POSITION, 1)
+        config = Stories.get(storyKey)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        setContentView(R.layout.activity_story)
+
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            hide(WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+        backgroundview = findViewById(R.id.background)
+        backgroundview.setImageResource(config.backgroundF1)
+
+        btnStart = findViewById(R.id.btn_comenzar)
+        btnStart.setOnClickListener { startStory () }
+        findViewById<View>(R.id.btn_salir).setOnClickListener {
+            storyJob?.cancel()
+            robot.cancelAllTtsRequests()
+            robot.finishConversation()
+            finish()
+        }
+        setupClues()
+        setupCards()
+    }
+    override fun onRobotReady(isReady: Boolean) {
+        super.onRobotReady(isReady)
+        if(isReady) {
+            robot.hideTopBar()
+            runOnUiThread { btnStart.isEnabled = true }
+        }
+    }
+
+    private fun startStory() {
+        if (storyJob != null) return
+        btnStart.visibility = View.GONE
+        storyT0 = SystemClock.elapsedRealtime()
+        val dm = resources.displayMetrics
+        Log.v(TAG, "Pantalla: ${dm.witdhPixels}x${dm.heightPixels} px, densidad ${dm.density}")
+        storyJob = lifecycleScope.launch {
+            logEvent("INICIO")
+            fase1(); fase2(); fase3(); fase4()
+            logEvent("FIN")
+            delay(END_HOLD_MS)
+            val next = nextStory
+            if (next != null) {
+                startActivity(intent(this@StoryActivity, next, null, participant, order, 2))
+            }
+            finish()
+        }
+    }
+
+    /*************************************
+     * FASE
+     *************************************/
+    private suspend fun fase1() {
+        logEvent("F1_Na")
+    }
 }
