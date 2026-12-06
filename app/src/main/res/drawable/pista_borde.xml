@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cuadrado transparente con borde negro, solo para colocar las pistas. Cuando tengas las imágenes
+     reales, en Story2.kt cambia image = R.drawable.pista_borde por la imagen de cada pista. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#00000000" />
+    <stroke android:width="3dp" android:color="#000000" />
+</shape>
