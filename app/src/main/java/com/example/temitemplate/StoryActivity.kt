@@ -68,6 +68,33 @@ class StoryActivity : TemiActivity() {
             putExtra(EXTRA_POSITION, position)
         }
     }
+    // Data for this execution
     private lateinit var config: StoryConfig
+    private var storyKey = "H2"
+    private var nextStory: String? = null
+    private var participant = "P00"
+    private var order = '?'
+    private var position = 1
+    // vistas
+    private lateinit var backgroundview: ImageView
+    private lateinit var  btnStart: Button
+    private lateinit var cluesGroup: Group
+    private lateinit var clueViews: List<TextView>
+    private lateinit var popup: View
+    private lateinit var popupText: TextView
+    private lateinit var puenteGroup: Group
+    private lateinit var slotViews: List<View>
+    private lateinit var cardViews: List<View>
+
+    // Estado
+    private var storyJob: Job? = null
+    private var storyT0 = 0L
+    private val foundClues = mutableSetOf<Int>()
+    private val allCluesFound = CompletableDeferred<Unit>()
+    private var cluesEnabled = false
+    private var popupJob: Job? = null
+    private val slotOccupant = arrayOfNulls<View>(3)
+    private val orderCompleted = CompletableDeferred<Unit>()
+    private var dragEnabled = false
 
 }
