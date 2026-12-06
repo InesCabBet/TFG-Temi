@@ -76,7 +76,7 @@ class StoryActivity : TemiActivity() {
     private var order = '?'
     private var position = 1
     // vistas
-    private lateinit var backgroundview: ImageView
+    private lateinit var backgroundView: ImageView
     private lateinit var  btnStart: Button
     private lateinit var cluesGroup: Group
     private lateinit var clueViews: List<TextView>
@@ -113,8 +113,8 @@ class StoryActivity : TemiActivity() {
             hide(WindowInsetsCompat.Type.systemBars())
             systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
-        backgroundview = findViewById(R.id.background)
-        backgroundview.setImageResource(config.backgroundF1)
+        backgroundView = findViewById(R.id.background)
+        backgroundView.setImageResource(config.backgroundF1)
 
         btnStart = findViewById(R.id.btn_comenzar)
         btnStart.setOnClickListener { startStory () }
@@ -158,6 +158,77 @@ class StoryActivity : TemiActivity() {
      * FASE
      *************************************/
     private suspend fun fase1() {
-        logEvent("F1_Na")
+        logEvent("F1_NARRACION_inicio")
+        showBackground(config.backgroundF1)
+        narrate(config.narrationF1)
+        logEvent("F1_NARRACION_fin")
+    }
+    private suspend fun fase2() {
+        showBackground(config.backgroundF2)
+        positionClues()
+        cluesGroup.visibility = View.VISIBLE
+        say(config.instructionsF2)
+        logEvent("F2_INTERACCION_inicio")
+        val t0 = SystemClock.elapsedRealTime()
+        cluesEnabled = true
+        val completed = withTimeoutOrNull(INTERACTION_MS) { allCluesFound.await() } != null
+        cluesEnabled = false
+
+        if (completed) {
+            delay(CLUE_POPUP_MS + 500)
+            val remaining = INTERACTION_MS - elapsedSince(t0)
+            val answer = askOrNull(config.questionF2, maxOf(remaining, QUESTION_MIN_MS))
+            logEvent("F2_RESPUESTA_ORAL: ${answer ?: "<sin respuesta>"}")
+            say(config.answerF2)
+        } else {
+            logEvent("F2_TIMEOUT")
+            say(config.timeoutF2)
+            for (i in clueViews.indices) {
+                if (i !in foundClues) {
+                    foundClues.add(i)
+                    markFound(i)
+                    showPopUp(config.clues[i].popup)
+                    delay(CLUE_POPUP_MS + 500)
+                }
+            }
+        }
+        popupJob?.cancel()
+        popup.visibility = View.GONE
+        cluesGroup.visibility = View.GONE
+        logEvent("F2_INTERACCION_fin(${elapsedSince(t0)/1000.0}s)")
+    }
+    private suspend fun fase3() {
+        logEvent("F3_NARRACION_inicio")
+        showBackground(config.backgroundF3)
+        narrate(config.narrationF3)
+        logEvent("F3_NARRACION_fin")
+    }
+
+
+    /**********************
+     * FUNCTIONNALITIES
+     **********************/
+    private fun logEvent(event: String) {
+        val rel = if (storyT0 == 0L) 0L else SystemClock.elapsedRealTime() - storyT0
+        Log.v(TAG, "[$participant|orden $order|historia $storyKey (nº $position)] [+${rel / 1000.0}s | ${System.currentTimeMillis()}] $event")
+    }
+
+    private fun elapsedSince(t0: long) = SystemClock.elapsedRealTime() - t0
+    private suspend fun say(text: String) {
+        val spoken = text.trim().replace(" → ", ", ").replace("→", ",") // la flecha no se lee en voz alta
+        awaitSpeak(spoken, isShowOnConversationLayer = false)
+    }
+    private suspend fun narrate (paragraphs: List<String>) {
+        for (p in paragraphs) {
+            say(p)
+            delay(PAUSE_BETWEEN_PARAGRAPHS_MS)
+        }
+    }
+    private suspend fun showBackground(@Drawable res: Int) {
+        backgroundView.animate().alpha(0f).setDuration(250).start()
+        delay(250)
+        backgroundView.setImageResource(res)
+        backgroundView.animate().alpha(1f).setDuration(250).start()
+        delay(250)
     }
 }
