@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:clipChildren="false">
+
+    <!-- FONDO (cambia con cada fase desde el código) -->
+    <ImageView
+            android:id="@+id/background"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ============ FASE 2: 3 PISTAS EN LA PLAYA ============
+         La posición se ajusta con los "bias" (0 = izquierda/arriba, 1 = derecha/abajo).
+         Cuando tengas la imagen real: cambia el background y borra el android:text. -->
+    <TextView
+            android:id="@+id/clue_1"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.15"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.40" />
+
+    <TextView
+            android:id="@+id/clue_2"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.55"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.65" />
+
+    <TextView
+            android:id="@+id/clue_3"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.88"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.50" />
+
+    <androidx.constraintlayout.widget.Group
+            android:id="@+id/clues_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:constraint_referenced_ids="clue_1,clue_2,clue_3" />
+
+    <!-- ============ FASE 4: HUECOS + TARJETAS ============ -->
+    <LinearLayout
+            android:id="@+id/slots_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.75">
+
+        <TextView
+                android:id="@+id/slot_1"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_margin="16dp"
+                android:background="@drawable/slot_bg"
+                android:gravity="center"
+                android:text="1"
+                android:textColor="#222222"
+                android:textSize="40sp" />
+
+        <TextView
+                android:id="@+id/slot_2"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_margin="16dp"
+                android:background="@drawable/slot_bg"
+                android:gravity="center"
+                android:text="2"
+                android:textColor="#222222"
+                android:textSize="40sp" />
+
+        <TextView
+                android:id="@+id/slot_3"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_margin="16dp"
+                android:background="@drawable/slot_bg"
+                android:gravity="center"
+                android:text="3"
+                android:textColor="#222222"
+                android:textSize="40sp" />
+    </LinearLayout>
+
+    <!-- Tarjetas DESORDENADAS a propósito: linterna, brújula, cuerda.
+         (Tienen que ir DESPUÉS de slots_row para dibujarse por encima) -->
+    <LinearLayout
+            android:id="@+id/cards_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.15">
+
+        <TextView
+                android:id="@+id/card_1"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_margin="16dp"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+        <TextView
+                android:id="@+id/card_2"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_margin="16dp"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+        <TextView
+                android:id="@+id/card_3"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_margin="16dp"
+                android:gravity="center"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.Group
+            android:id="@+id/puente_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:constraint_referenced_ids="slots_row,cards_row" />
+
+    <!-- POP-UP de las pistas -->
+    <FrameLayout
+            android:id="@+id/popup"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="64dp"
+            android:layout_marginEnd="64dp"
+            android:layout_marginBottom="64dp"
+            android:background="@drawable/popup_bg"
+            android:elevation="12dp"
+            android:padding="32dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+                android:id="@+id/popup_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="#3E2723"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+    </FrameLayout>
+
+    <!-- botón de salida discreto (arriba a la izquierda) -->
+    <Button
+            android:id="@+id/btn_salir"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_margin="8dp"
+            android:alpha="0.25"
+            android:text="✕"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Empieza la historia cuando yo diga -->
+    <Button
+            android:id="@+id/btn_comenzar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:enabled="false"
+            android:paddingStart="48dp"
+            android:paddingEnd="48dp"
+            android:text="Comenzar"
+            android:textSize="28sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
