@@ -327,6 +327,11 @@ class StoryActivity : TemiActivity() {
             delay(PAUSE_BETWEEN_PARAGRAPHS_MS)
         }
     }
+    private suspend fun askOrNull(question: String, timeoutMs: Long): String? {
+        val answer = withTimeoutOrNull(timeoutMs) { awaitAskQuestion(question)}
+        if (answer == null) robot.finishConversarion()
+        return answer
+    }
     private suspend fun showBackground(@Drawable res: Int) {
         backgroundView.animate().alpha(0f).setDuration(250).start()
         delay(250)
