@@ -187,7 +187,7 @@ class StoryActivity : TemiActivity() {
                 if (i !in foundClues) {
                     foundClues.add(i)
                     markFound(i)
-                    showPopUp(config.clues[i].popup)
+                    showPopup(config.clues[i].popup)
                     delay(CLUE_POPUP_MS + 500)
                 }
             }
@@ -292,6 +292,22 @@ class StoryActivity : TemiActivity() {
     private fun markFound(index: Int) {
         clueViews[index].animate().alpha(0.6f).setDuration(200).start()
     }
+
+    private fun showPopup(text: String){
+        popupJob?.cancel()
+        popupJob = lifecycleScope.launch {
+            popup.animate().cancel()
+            popupText.text = text
+            popup.alpha = 0f
+            popup.visibility = View.VISIBLE
+            popup.animate().alpha(1f).setDuration(250).start()
+            delay(CLUE_POPUP_MS)
+            popup.animate().alpha(0f).setDuration(250).start()
+            delay(250)
+            popup.visibility = View.GONE
+        }
+    }
+
     /**********************
      * FUNCTIONNALITIES
      **********************/
