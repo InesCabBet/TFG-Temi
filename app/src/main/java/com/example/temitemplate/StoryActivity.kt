@@ -250,6 +250,36 @@ class StoryActivity : TemiActivity() {
             v.setOnClickListener { onClueTapped(i) }
         }
     }
+    private fun positionClues() {
+        val w = backgroundView.width.toFloat()
+        val h = backgroundView.height.toFloat()
+        val d = backgroundView.drawable ?: return
+        val iw = d.intrinsicWidth.toFloat()
+        val ih = d.intrinsicHeight.toFloat()
+
+        val scale = if (iw > 0 && ih > 0) maxOf (w/iw, h/ih) else 1f
+        val dispW = if (iw > 0) iw * scale else w
+        val dispH = if (ih > 0) ih * scale else h
+        val offX = (w - dispW) / 2f
+        val offY = (h - dispH) / 2f
+
+        clueViews.forEachIndexed {i, v ->
+            val p = config.clues[i]
+            val s = p.size * dispW
+            val cx = offX + p.x * dispW
+            val cy = offY + p.y * dispH
+            if (cx < 0 || cx > w || cy < 0 || cy > h){
+                Log.w(TAG, "La pista ${i + 1} queda FUERA de la pantalla (el fondo se recorta")
+            }
+            val lp = v.layoutParams as ConstraintLayout.LayoutParams
+            lp.width = s.toInt()
+            lp.height = s.toInt()
+            lp.horizontalBias = ((cx - s / 2) / (w - s)).coerceIn(0f, 1f)
+            lp.verticalBias = ((cy - s / 2) / (h - s)).coerceIn(0f, 1f)
+            v.layoutParams = lp
+            v.rotation = p.angulo
+        }
+    }
     /**********************
      * FUNCTIONNALITIES
      **********************/
