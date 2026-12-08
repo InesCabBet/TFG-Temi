@@ -280,6 +280,18 @@ class StoryActivity : TemiActivity() {
             v.rotation = p.angulo
         }
     }
+
+    private fun onClueTapped(index: Int) {
+        if (!cluesEnabled) return
+        val isNew = foundClues.add(index)
+        markFound(index)
+        showPopup(config.clues[index].popup)
+        logEvent("F2_PISTA_${index + 1}_${if (isNew) "nueva" else "repetida"}")
+        if (foundClues.size == clueViews.size) allCluesFound.complete(Unit)
+    }
+    private fun markFound(index: Int) {
+        clueViews[index].animate().alpha(0.6f).setDuration(200).start()
+    }
     /**********************
      * FUNCTIONNALITIES
      **********************/
