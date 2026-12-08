@@ -204,6 +204,34 @@ class StoryActivity : TemiActivity() {
         logEvent("F3_NARRACION_fin")
     }
 
+    private suspend fun fase4() {
+        showBackground(config.backgroundF4)
+        puenteGroup.visibility = View.VISIBLE
+        say(config.instructionsF4)
+        logEvent("FASE4_INTERACCION_inicio")
+        val t0 = SystemClock.elapsedRealTime()
+        dragEnabled = true
+        val ordered = withTimeoutOrNull(INTERACTION_MS) { orderCompleted.await() } != null
+        dragEnabled = false
+
+        if (ordered) {
+            delay(600)
+            val remaining = INTERACTION_MS - elapsedSince(t0)
+            val answer = askOrNull (config.questionF4, maxOf(remaining, QUESTION_MIN_MS))
+            logEvent("F4_RESPUESTA_ORAL: ${answer ?: "<sin respuesta>"}")
+        } else {
+            logEvent("F4_TIMEOUT")
+            say(config.timeoutF4)
+            autoSolve()
+        }
+        logEvent("F4_INTERACCION_fin (${elapsedSince(t0) / 1000.0}s)")
+        showBackground(config.orderedF4)
+        puenteGroup.visibility = View.GONE
+        say(config.checkF4)
+
+        showBackground(config.finalbackground)
+        say(config.finalF4)
+    }
 
     /**********************
      * FUNCTIONNALITIES
