@@ -233,6 +233,23 @@ class StoryActivity : TemiActivity() {
         say(config.finalF4)
     }
 
+    /*********************
+     * PISTAS (fase 2)
+     *********************/
+    private fun setupClues() {
+        cluesGroup = findViewById(R.id.clues_group)
+        popup = findViewById(R.id.group)
+        popupText = findViewById(R.id.popup_text)
+        clueViews = listOf<TextView>(
+            findViewById(R.id.clue_1), findViewById(R.id.clue_2), findViewById(R.id.clue_3)
+        )
+        clueViews.forEachIndexed {i, v ->
+            val pista = config.clues[i]
+            v.text = pista.label
+            v.setBackgroundResource(pista.image)
+            v.setOnClickListener { onClueTapped(i) }
+        }
+    }
     /**********************
      * FUNCTIONNALITIES
      **********************/
