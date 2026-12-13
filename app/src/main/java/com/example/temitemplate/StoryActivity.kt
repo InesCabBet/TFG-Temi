@@ -389,7 +389,18 @@ class StoryActivity : TemiActivity() {
             returnCard(card)
         }
     }
-
+    private fun slotUnder(card: View): Int {
+        val c = IntArray(2)
+        card.getLocationOnScreen(c)
+        val cx = c[0] + card.width / 2f
+        val cy = c[1] + card.height / 2f
+        slotViews.forEachIndexed { i, slot ->
+            val s = IntArray(2)
+            slot.getLocationOnScreen(s)
+            if (cx >= s[0] && cx <= s[0] + slot.width && cy >= s[1] && cy <= s[1] + slot.height) return i
+        }
+        return -1
+    }
     /**********************
      * FUNCTIONNALITIES
      **********************/
