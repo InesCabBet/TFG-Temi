@@ -27,7 +27,7 @@ object Story1 {
             "Para poder resolver este misterio, se tendrá que investigar cuidadosamente el salón y reunir todas las pistas posibles. Necesitamos tu ayuda.\n"
         ),
         fondoFase2 = R.drawable.h1_f1,
-        instruccionFase2 = "Explora el salón, hay 3 elementos que podrían ayudarnos a resolver el misterio. Toca la pantalla para encontrar cada uno e investigar las pistas.”"
+        instruccionFase2 = "Explora el salón, hay 3 elementos que podrían ayudarnos a resolver el misterio. Toca la pantalla para encontrar cada uno e investigar las pistas.",
         pistas = listOF (
             Pista(
                 etiqueta = "Huella",
@@ -48,10 +48,10 @@ object Story1 {
                 x = 0.97f, y = 0.55f
             ),
         )
-        preguntaFase2 = "Ahora que hemos encontrado las tres pistas, ¿cuál crees que puede ayudar más a descubrir qué pasó?"
-        respuestaFase2 = "¡Buena observación! Cada descubrimiento nos acerca un paso más a resolver el misterio."
-        timeoutFase2 = "¡Se nos acaba el tiempo, explorador! No te preocupes, vamos a repasar lo que hemos encontrado."
-        fondoFase3 = R.drawable.h1_f3
+        preguntaFase2 = "Ahora que hemos encontrado las tres pistas, ¿cuál crees que puede ayudar más a descubrir qué pasó?",
+        respuestaFase2 = "¡Buena observación! Cada descubrimiento nos acerca un paso más a resolver el misterio.",
+        timeoutFase2 = "¡Se nos acaba el tiempo, explorador! No te preocupes, vamos a repasar lo que hemos encontrado.",
+        fondoFase3 = R.drawable.h1_f3,
         narracionFase3 = listOf(
             "Nuestro equipo de detectives ha conseguido reunir las tres pistas clave." +
             "Ahora debemos actuar con rapidez, averiguar cómo combinarlas para seguir el rastro del sospechoso.\n" +
@@ -70,20 +70,20 @@ object Story1 {
             "la penumbra no se deja ver con claridad. Al otro lado de la madera se escucha un leve crujido." +
             "María está convencida de que el reloj todavía está dentro." +
             "Pero antes de abrir la puerta y cruzar, los detectives tienen que organizarse bien.\n"
-        )
-        fondoFase4 = R.drawable.h1_f4_pasillo_amarillo
-        instruccionesFase4 = "Tenemos que preparar nuestra entrada. Arrastra las tres tarjetas para colocar los pasos en el orden que consideres correcto"
+        ),
+        fondoFase4 = R.drawable.h1_f4_pasillo_amarillo,
+        instruccionesFase4 = "Tenemos que preparar nuestra entrada. Arrastra las tres tarjetas para colocar los pasos en el orden que consideres correcto",
         tarjetas = listOf (
             Tarjeta("Notas", R.drawable.h1_f4_notas)
             Tarjeta("Linterna UV", R.drawable.h1_f4_linterna_uv),
             Tarjeta("Llave dorada", R.drawable.h1_f4_llave),
-        )
-        preguntaFase4 = "¿Quién crees que estará al otro lado de la puerta?"
-        respuestaFase4 = "¡Buena respuesta! Vamos a comprobarlo."
-        timeoutFase4 = "¡Parece que necesitamos un poco de ayuda para continuar! No pasa nada, vamos a organizar juntos los pasos"
-        comprobarFase4 = "Vamos a comprobarlo. Primero usamos la nota que encontramos antes con otros libros para inspeccionar detalladamente los cerrojos, luego aplicamos la linterna UV para asegurar las huellas del pomo y finalmente introducimos la llave dorada para encajar el mecanismo."
-        fondoFase4Ordenado = R.drawable.h1_f4_ordenado
-        fondoFinal = R.drawable.h1_final
-        finalFase4 = "¡Lo hemos conseguido! El equipo ha logrado abrir la puerta de la biblioteca, acorralar al sospechoso y recuperar el valioso reloj de bolsillo."
+        ),
+        preguntaFase4 = "¿Quién crees que estará al otro lado de la puerta?",
+        respuestaFase4 = "¡Buena respuesta! Vamos a comprobarlo.",
+        timeoutFase4 = "¡Parece que necesitamos un poco de ayuda para continuar! No pasa nada, vamos a organizar juntos los pasos",
+        comprobarFase4 = "Vamos a comprobarlo. Primero usamos la nota que encontramos antes con otros libros para inspeccionar detalladamente los cerrojos, luego aplicamos la linterna UV para asegurar las huellas del pomo y finalmente introducimos la llave dorada para encajar el mecanismo.",
+        fondoFase4Ordenado = R.drawable.h1_f4_ordenado,
+        fondoFinal = R.drawable.h1_final,
+        finalFase4 = "¡Lo hemos conseguido! El equipo ha logrado abrir la puerta de la biblioteca, acorralar al sospechoso y recuperar el valioso reloj de bolsillo.",
     )
 }
