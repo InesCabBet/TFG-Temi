@@ -412,6 +412,46 @@ class StoryActivity : TemiActivity() {
             .translationY(card.translationY + dy)
             .setDuration(250).start()
     }
+    private fun returnCard(card:View) {
+        card.animate().translationX(0f).translationY(0f).setDuration(250).start()
+    }
+    private fun checkOrder() {
+        if (slotOccupant.any { it == null }) return
+        val correct = slotOccupant.indices.all { slotOccupant[it]?.tag == it }
+        dragEnabled = false
+        if (correct) {
+            logEvent("F4_ORDEN_CORRECTO")
+            orderCompleted.complete(Unit)
+        } else {
+            logEvent("F4_ORDEN_INCORRECTO")
+            lifecycleScope.launch {
+                cardViews.forEach { shake(it) }
+                delay(700)
+                for (i in slotOccupant.indices) slotOccupant[i] = null
+                cardViews.forEach { returnCard(it) }
+                delay(300)
+                dragEnabled = true
+            }
+        }
+    }
+    private fun shake(v: View) {
+        v.animate().translationXBy(24f).setDuration(80).withEndAction {
+            v.animate().translationXBy(-48f).setDuration(80).withEndAction {
+                v.animate().translationXBy(24f).setDuration(80).start()
+            }.start()
+        }.start()
+    }
+    /** Si se acaba el tiempo, Temi coloca las tarjetas en el orden correcto. */
+    private suspend fun autoSolve() {
+        for (i in slotOccupant.indices) slotOccupant[i] = null
+        for (i in 0..2) {
+            val card = cardViews.first { it.tag == i }
+            slotOccupant[i] = card
+            moveCardToSlot(card, slotViews[i])
+            delay(500)
+        }
+        delay(500)
+    }
     /**********************
      * FUNCTIONNALITIES
      **********************/
