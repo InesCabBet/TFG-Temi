@@ -401,6 +401,17 @@ class StoryActivity : TemiActivity() {
         }
         return -1
     }
+    private fun moveCardToSlot(card: View, slot: View) {
+        val c = IntArray(2); val s = IntArray(2)
+        card.getLocationOnScreen(c)
+        slot.getLocationOnScreen(s)
+        val dx = (s[0] + slot.width / 2f) - (c[0] + card.width / 2f)
+        val dy = (s[1] + slot.height / 2f) - (c[1] + card.height / 2f)
+        card.animate()
+            .translationX(card.translationX + dx)
+            .translationY(card.translationY + dy)
+            .setDuration(250).start()
+    }
     /**********************
      * FUNCTIONNALITIES
      **********************/
