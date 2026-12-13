@@ -346,6 +346,50 @@ class StoryActivity : TemiActivity() {
             setupDrag(v)
         }
     }
+    @SuppressLint("ClickableViewAccessibility")
+    private fun setupDrag(card: View) {
+        var downRawX = 0f
+        var downRawY = 0f
+        var startTx = 0f
+        var startTy = 0f
+
+        card.setOnTouchListener { v, e ->
+            if (!dragEnabled) return@setOnTouchListener false
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    downRawX = e.rawX; downRawY = e.rawY
+                    startTx = v.translationX; startTy = v.translationY
+                    v.translationZ = 20f
+                    val idx = slotOccupant.indexOf(v)
+                    if (idx >= 0) slotOccupant[idx] = null
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    v.translationX = startTx + (e.rawX - downRawX)
+                    v.translationY = startTy + (e.rawY - downRawY)
+                    true
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    v.translationZ = 0f
+                    dropCard(v)
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+    private fun dropCard(card: View) {
+        val target = slotUnder(card)
+        if (target >= 0 && slotOccupant[target] == null) {
+            slotOccupant[target] = card
+            moveCardToSlot(card, slotViews[target])
+            logEvent("F4_tarjeta_${config.widgets[card.tag as Int].label}_en_hueco_${target + 1}")
+            checkOrder()
+        } else {
+            returnCard(card)
+        }
+    }
+
     /**********************
      * FUNCTIONNALITIES
      **********************/
