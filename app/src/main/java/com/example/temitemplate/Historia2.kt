@@ -15,8 +15,8 @@ package com.example.temitemplate
 object Story2 {
     val config = StoryConfig (
       // FASE 1 -> NARRATION
-      backgroundF1 = R.drawable.isla_perdida,
-      narrationF1 = listOf(
+      fondoFase1 = R.drawable.isla_perdida,
+      narracionFase1 = listOf(
           "¡Hola! Hoy vamos a embarcarnos en una aventura muy especial. Nuestra historia comienza en una pequeña isla que acaba de aparecer en los mapas de una expedición. " +
           "Se encuentra rodeada de montañas, bosques tropicales y playas escondidas.\n" +
           "Un grupo de exploradores ha llegado hasta allí con una misión: encontrar un antiguo observatorio que, según cuentan las leyendas, fue construido hace cientos de años en lo alto de la isla. " +
@@ -29,35 +29,35 @@ object Story2 {
           "La expedición tendrá que investigar los alrededores y reunir todas las pistas posibles. ¡Ayúdalos!\n"
       ),
       // FASE 2 -> Interaction
-      backgroundF2 = R.drawable.isla_perdida,
-      instructionsF2 = "Explora la playa, hay 3 elementos que podrían ayudarnos a encontrar el observatorio. Toca la pantalla para encontrar cada uno e investigar las pistas.",
-      clues = listOF (
-          Clue(
-            label = "Mapa",
-            image = R.drawable.mapa,
+      fondoFase2 = R.drawable.isla_perdida,
+      instruccionFase2 = "Explora la playa, hay 3 elementos que podrían ayudarnos a encontrar el observatorio. Toca la pantalla para encontrar cada uno e investigar las pistas.",
+      pistas = listOF (
+          Pista(
+            etiqueta = "Mapa",
+            imagen = R.drawable.mapa,
             popup = "Es un mapa escondido. Muestra una parte del terreno y la ubicación aproximada del puente.",
-            x = 0.06f, y = 0.70f // En caso de que lo dibuje fuera abrir en paint y mirar pixeles y dividir por la
+            x = 0.06f, y = 0.70f// En caso de que lo dibuje fuera abrir en paint y mirar pixeles y dividir por la
             // dimension de ña imagen (960x540) oner el cursor encima de la imagen y te sale ej:29,387
           ),
-          Clue (
-            label = "Piedra",
-            image = R.drawable.piedra,
+          Pista(
+            etiqueta = "Piedra",
+            imagen = R.drawable.piedra,
             popup = "La inscripción contiene una referencia a la antigua ruta.",
             x = 0.85f, y = 0.66f
           ),
-          Clue(
-            label = "Árbol",
-            image = R.drawable.flecha_arbol,
+          Pista(
+            etiqueta = "Árbol",
+            imagen = R.drawable.flecha_arbol,
             popup = "El símbolo señala hacia el interior de la isla.",
             x = 0.97f, y = 0.55f
           ),
       )
-      questionF2 = "Ahora que hemos encontrado las tres pistas, ¿cuál crees que nos puede ayudar más a encontrar el observatorio?",
-      answerF2 =  "¡Buena observación! Cada descubrimiento puede ayudarnos a encontrar el camino.",
-      timeoutF2 = "Vamos a repasar lo que hemos encontrado",
+      preguntaFase2 = "Ahora que hemos encontrado las tres pistas, ¿cuál crees que nos puede ayudar más a encontrar el observatorio?",
+      respuestaFase2 =  "¡Buena observación! Cada descubrimiento puede ayudarnos a encontrar el camino.",
+      timeoutFase2 = "Vamos a repasar lo que hemos encontrado",
       // FASE 3 -> Narration
-      backgroundF3 = R.drawable.bosque,
-      narrationF3 = listOf (
+      fondoFase3 = R.drawable.bosque,
+      narracionFase3 = listOf (
           "Nuestro equipo ha conseguido reunir las tres pistas. Ahora tenemos que averiguar cómo utilizarlas para llegar al observatorio.\n" +
           "Daniel observa el fragmento de mapa y descubre que representa una parte de la isla que no aparece en los mapas actuales. " +
           "Se ve un pequeño puente que conecta dos zonas del bosque.\n" +
@@ -71,20 +71,20 @@ object Story2 {
           "Laura cree que debe ser el camino al observatorio.\n" +
           "Pero antes de cruzar, los exploradores necesitan organizarse.\n"
       ),
-      backgroundF4 = R.drawable.bosque_azul,
-      instructionsF4 = "Tenemos que preparar nuestra expedición. " +
+      fondoFase4 = R.drawable.bosque_azul,
+      instruccionFase4 = "Tenemos que preparar nuestra expedición. " +
               "Arrastra las tres tarjetas para colocar los pasos en el orden que consideres correcto",
       // Correct order -> the main will show them in random order
-      widgets = listOf (
-          Widget("Cuerda", R.drawable.h2_carta_cuerda),     // 1º asegurar el puente
-          Widget("Linterna", R.drawable.h2_carta_linterna), // 2º iluminar el sendero
-          Widget("Brújula", R.drawable.h2_carta_brujula)    // 3º orientarse
+      tarjetas = listOf (
+          Tarjeta("Cuerda", R.drawable.h2_carta_cuerda),     // 1º asegurar el puente
+          Tarjeta("Linterna", R.drawable.h2_carta_linterna), // 2º iluminar el sendero
+          Tarjeta("Brújula", R.drawable.h2_carta_brujula)    // 3º orientarse
       ),
-      questionF4 = "¿Que crees que encontraremos al otro lado del puente?",
-      answerF4 = "¡Seguro que sí! Vamos a organizar y comprobar juntas los pasos",
-      checkF4 = "Primero aseguramos el puente con la cuerda, luego usamos la linterna para iluminar el sendero y finalmente consultamos la brújula para seguir la dirección correcta.",
-      orderedF4 = R.drawable.h2_result,
-      finalbackground = R.drawable.final_h2
-      finalF4 =  "Lo hemos conseguido. El equipo ha conseguido llegar al observatorio. Enhorabuena, hemos descubierto los secretos de la isla."
+      preguntaFase4 = "¿Que crees que encontraremos al otro lado del puente?",
+      respuestaFase4 = "¡Seguro que sí! Vamos a organizar y comprobar juntas los pasos",
+      comprobarFase4 = "Primero aseguramos el puente con la cuerda, luego usamos la linterna para iluminar el sendero y finalmente consultamos la brújula para seguir la dirección correcta.",
+      fondoFase4Ordenado = R.drawable.h2_result,
+      fondoFinal = R.drawable.final_h2
+      finalFase4 =  "Lo hemos conseguido. El equipo ha conseguido llegar al observatorio. Enhorabuena, hemos descubierto los secretos de la isla."
     )
 }

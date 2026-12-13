@@ -1,74 +1,63 @@
-/**
- * PROJECT -> TFG TEMI
- * @author Inés Cabrera Betancor
- * @start_date: 24 NOV 2026
- * @finish_date: 26 NOV 2026
- * @brief This file contains the class StoryConfig that defines all the
- * things a Story must have. Then in files story 1 and 2 we define the
- * actual storys that will be projected on Temi
- */
-
 package com.example.temitemplate
 
 import androidx.annotation.DrawableRes
 
 /**
- * A touchable clue for the first interaction on the story.
- * x & y represent its position on the screen (0.0= left/up, 1.0= right/down)
+ * Una pista tocable en la fase 2.
+ * x, y = CENTRO de la pista como fracción de la IMAGEN DE FONDO de la fase 2
+ *        (0.0 = izquierda/arriba, 1.0 = derecha/abajo). En Paint: píxel del centro / tamaño de la imagen.
+ * size   = lado del cuadrado como fracción del ancho de la imagen (también es la zona que se toca).
+ * angulo = giro en grados (opcional).
  */
-data class Clue (
-    val label: String,  // provisional text while there is no image ("" to show nothing)
-    @DrawableRes val image: Int,
-    val popup: String,
+data class Pista(
+    val etiqueta: String,            // texto provisional que se ve mientras no haya imagen ("" para no mostrar nada)
+    @DrawableRes val imagen: Int,
+    val popup: String,               // mensaje que aparece al tocarla
     val x: Float,
-    val y: Float
+    val y: Float,
+    val size: Float = 0.08f,
+    val angulo: Float = 0f
 )
 
-/**
- * Widget that on interaction 2 must be move to match the correct order for the mission
- */
-data class Widget (
-    val label: String,
-    @DrawableRes val image: Int
+/** Una tarjeta de la fase 4. */
+data class Tarjeta(
+    val etiqueta: String,            // texto provisional ("" para no mostrar nada)
+    @DrawableRes val imagen: Int
 )
 
-data class StoryConfig (
-    // FASE 1 - Narration
-    @DrawableRes val backgroundF1: Int,
-    val narrationF1: List<String>,
+data class StoryConfig(
+    // FASE 1 - NARRACIÓN
+    @DrawableRes val fondoFase1: Int,
+    val narracionFase1: List<String>,
 
-    // FASE 2 - Interaction 3 clues
-    @DrawableRes val backgroundF2: Int,
-    val instructionsF2: String,
-    val clues: List<Clue>,
-    val questionF2: String,
-    val answerF2: String,
-    val timeutF2: String,
+    // FASE 2 - INTERACCIÓN (3 pistas)
+    @DrawableRes val fondoFase2: Int,
+    val instruccionFase2: String,
+    val pistas: List<Pista>,
+    val preguntaFase2: String,
+    val respuestaFase2: String,
+    val timeoutFase2: String,
 
-    // FASE 3 - Narration
-    @DrawableRes val backgroundF3: Int,
-    val narrationF3: List <String>,
+    // FASE 3 - NARRACIÓN
+    @DrawableRes val fondoFase3: Int,
+    val narracionFase3: List<String>,
 
-    // FASE 4 - Interaction
-    @DrawableRes val backgroundF4: Int,
-    val instructionsF4: String,
-    val widgets: List<Widget>,  // in the correct order -> then we implement the algorithm to mix them
-    val questionF4: String,
-    val answerF4: String,
-    val timeoutF4: String,
-    val checkF4: String,
-    @DrawableRes val orderedF4: Int,
-    @DrawableRes val finalbackground: Int,
-    val finalF4: String
+    // FASE 4 - INTERACCIÓN (3 tarjetas)
+    @DrawableRes val fondoFase4: Int,
+    val instruccionFase4: String,
+    val tarjetas: List<Tarjeta>,     // IMPORTANTE: en el ORDEN CORRECTO (la app las desordena sola)
+    val preguntaFase4: String,
+    val timeoutFase4: String,
+    val comprobarFase4: String,
+    @DrawableRes val fondoFase4Ordenado: Int,
+    val finalFase4: String,
+    @DrawableRes val fondoFinal: Int
 )
 
-/**
- * This is how we registered the stories, using the acronym H1 to relate to the
- * mistery story and H2 to refer to the adventure story
- */
-object Stories {
-    fun get(key: String): StoryConfig = when(key) {
-        "H1" -> Story1.config
-        else -> Story2.config
+/** Aquí se registran las historias. "H1" = Historia 1, "H2" = Historia 2. */
+object Historias {
+    fun get(clave: String): StoryConfig = when (clave) {
+        "H1" -> Historia1.config
+        else -> Historia2.config
     }
 }
