@@ -72,8 +72,7 @@ object Story2 {
           "Pero antes de cruzar, los exploradores necesitan organizarse.\n"
       ),
       fondoFase4 = R.drawable.bosque_azul,
-      instruccionFase4 = "Tenemos que preparar nuestra expedición. " +
-              "Arrastra las tres tarjetas para colocar los pasos en el orden que consideres correcto",
+      instruccionFase4 = "Tenemos que preparar nuestra expedición. Arrastra las tres tarjetas para colocar los pasos en el orden que consideres correcto",
       // Correct order -> the main will show them in random order
       tarjetas = listOf (
           Tarjeta("Cuerda", R.drawable.h2_carta_cuerda),     // 1º asegurar el puente

@@ -59,8 +59,8 @@ data class StoryConfig(
     val timeoutFase4: String,
     val comprobarFase4: String,
     @DrawableRes val fondoFase4Ordenado: Int,
-    val finalFase4: String,
-    @DrawableRes val fondoFinal: Int
+    @DrawableRes val fondoFinal: Int,
+    val finalFase4: String
 )
 
 /** Aquí se registran las historias. "H1" = Historia 1, "H2" = Historia 2. */
