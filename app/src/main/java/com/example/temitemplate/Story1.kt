@@ -13,8 +13,8 @@ package com.example.temitemplate
 
 object Story1 {
     val config = StoryConfig (
-        backgroundF1 = R.drawable.h1_f1,
-        narrationF1 = listOf (
+        fondoFase1 = R.drawable.h1_f1,
+        narracionFase1 = listOf (
             "¡Hola! Hoy nos espera un misterio lleno de secretos y enigmas por resolver. Nuestra historia comienza en la majestuosa mansión Blackwood, una antigua residencia llena de pasadizos, retratos antiguos y salones oscuros. " +
             "Esta noche ha ocurrido algo inesperado: durante la recepción de la velada, justo cuando el reloj de la torre daba las doce campanadas, la luz se apagó por completo. " +
             "Al volver la iluminación, el valioso reloj de bolsillo de la familia había desaparecido de su vitrina de cristal.\n" +
@@ -26,7 +26,29 @@ object Story1 {
             "Sin embargo, hay algunos objetos fuera de lugar que llaman la atención de nuestro equipo. " +
             "Para poder resolver este misterio, se tendrá que investigar cuidadosamente el salón y reunir todas las pistas posibles. Necesitamos tu ayuda.\n"
         ),
-        backgroundF2 = R.drawable.h1_f2,
-        instructions
+        fondoFase2 = R.drawable.h1_f2,
+        instruccionFase2 = "Explora el salón, hay 3 elementos que podrían ayudarnos a resolver el misterio. " +
+                "Toca la pantalla para encontrar cada uno e investigar las pistas.”"
+        pistas = listOF (
+            Pista(
+                etiqueta = "Huella",
+                imagen = R.drawable.pista_huellas,
+                popup = "Indica que alguien entró recientemente desde el jardín trasero bajo la lluvia.\n",
+                x = 0.06f, y = 0.70f
+            ),
+            Pista(
+                etiqueta = "Carta",
+                imagen = R.drawable.pista_carta,
+                popup = "Muestra el horario escrito a mano con la hora exacta de la desaparición del reloj.\n",
+                x = 0.85f, y = 0.66f
+            ),
+            Pista(
+                etiqueta = "Llave dorada",
+                imagen = R.drawable.pista_llave,
+                popup = "Indica que pertenece al mecanismo de una puerta secreta oculta en la biblioteca.",
+                x = 0.97f, y = 0.55f
+            ),
+        )
+        preguntaFase2 =
     )
 }
