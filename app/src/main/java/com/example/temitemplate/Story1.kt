@@ -31,19 +31,19 @@ object Story1 {
         pistas = listOF (
             Pista(
                 etiqueta = "Huella",
-                imagen = R.drawable.pista_huellas,
+                imagen = R.drawable.h1_f2_huellas,
                 popup = "Indica que alguien entró recientemente desde el jardín trasero bajo la lluvia.\n",
                 x = 0.06f, y = 0.70f
             ),
             Pista(
                 etiqueta = "Carta",
-                imagen = R.drawable.pista_carta,
+                imagen = R.drawable.h1_f2_carta,
                 popup = "Muestra el horario escrito a mano con la hora exacta de la desaparición del reloj.\n",
                 x = 0.85f, y = 0.66f
             ),
             Pista(
                 etiqueta = "Llave dorada",
-                imagen = R.drawable.pista_llave,
+                imagen = R.drawable.h1_f2_llave,
                 popup = "Indica que pertenece al mecanismo de una puerta secreta oculta en la biblioteca.",
                 x = 0.97f, y = 0.55f
             ),
@@ -71,12 +71,12 @@ object Story1 {
             "María está convencida de que el reloj todavía está dentro." +
             "Pero antes de abrir la puerta y cruzar, los detectives tienen que organizarse bien.\n"
         )
-        fondoFase4 =
+        fondoFase4 = R.drawable.h1_pasillo_amarillo
         instruccionesFase4 = "Tenemos que preparar nuestra entrada. Arrastra las tres tarjetas para colocar los pasos en el orden que consideres correcto"
         tarjetas = listOf (
-            Tarjeta("Lupa", )
-            Tarjeta("Llave dorada", )
-            Tarjeta("Linterna UV", )
+            Tarjeta("Linterna UV", R.drawable.h1_f4_linterna_uv),
+            Tarjeta("algo", ),
+            Tarjeta("Llave dorada", R.drawable.h1_f4_llave),
         )
         preguntaFase4 = "¿Quién crees que estará al otro lado de la puerta?"
         respuestaFase4 = "¡Buena respuesta! Vamos a comprobarlo."

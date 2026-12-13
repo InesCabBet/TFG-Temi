@@ -83,7 +83,7 @@ object Story2 {
       respuestaFase4 = "¡Seguro que sí! Vamos a organizar y comprobar juntas los pasos",
       comprobarFase4 = "Primero aseguramos el puente con la cuerda, luego usamos la linterna para iluminar el sendero y finalmente consultamos la brújula para seguir la dirección correcta.",
       fondoFase4Ordenado = R.drawable.h2_result,
-      fondoFinal = R.drawable.final_h2
+      fondoFinal = R.drawable.h2_final
       finalFase4 =  "Lo hemos conseguido. El equipo ha conseguido llegar al observatorio. Enhorabuena, hemos descubierto los secretos de la isla."
     )
 }
