@@ -15,7 +15,7 @@ package com.example.temitemplate
 object Story2 {
     val config = StoryConfig (
       // FASE 1 -> NARRATION
-      fondoFase1 = R.drawable.isla_perdida,
+      fondoFase1 = R.drawable.h2_f1_isla_perdida,
       narracionFase1 = listOf(
           "¡Hola! Hoy vamos a embarcarnos en una aventura muy especial. Nuestra historia comienza en una pequeña isla que acaba de aparecer en los mapas de una expedición. " +
           "Se encuentra rodeada de montañas, bosques tropicales y playas escondidas.\n" +
@@ -29,25 +29,25 @@ object Story2 {
           "La expedición tendrá que investigar los alrededores y reunir todas las pistas posibles. ¡Ayúdalos!\n"
       ),
       // FASE 2 -> Interaction
-      fondoFase2 = R.drawable.isla_perdida,
+      fondoFase2 = R.drawable.h2_f1_isla_perdida,
       instruccionFase2 = "Explora la playa, hay 3 elementos que podrían ayudarnos a encontrar el observatorio. Toca la pantalla para encontrar cada uno e investigar las pistas.",
       pistas = listOF (
           Pista(
             etiqueta = "Mapa",
-            imagen = R.drawable.mapa,
+            imagen = R.drawable.h2_f2_mapa,
             popup = "Es un mapa escondido. Muestra una parte del terreno y la ubicación aproximada del puente.",
             x = 0.06f, y = 0.70f// En caso de que lo dibuje fuera abrir en paint y mirar pixeles y dividir por la
             // dimension de ña imagen (960x540) oner el cursor encima de la imagen y te sale ej:29,387
           ),
           Pista(
             etiqueta = "Piedra",
-            imagen = R.drawable.piedra,
+            imagen = R.drawable.h2_f2_piedra,
             popup = "La inscripción contiene una referencia a la antigua ruta.",
             x = 0.85f, y = 0.66f
           ),
           Pista(
             etiqueta = "Árbol",
-            imagen = R.drawable.flecha_arbol,
+            imagen = R.drawable.h2_f2_flecha_arbol,
             popup = "El símbolo señala hacia el interior de la isla.",
             x = 0.97f, y = 0.55f
           ),
@@ -56,7 +56,7 @@ object Story2 {
       respuestaFase2 =  "¡Buena observación! Cada descubrimiento puede ayudarnos a encontrar el camino.",
       timeoutFase2 = "Vamos a repasar lo que hemos encontrado",
       // FASE 3 -> Narration
-      fondoFase3 = R.drawable.bosque,
+      fondoFase3 = R.drawable.h2_f3_bosque,
       narracionFase3 = listOf (
           "Nuestro equipo ha conseguido reunir las tres pistas. Ahora tenemos que averiguar cómo utilizarlas para llegar al observatorio.\n" +
           "Daniel observa el fragmento de mapa y descubre que representa una parte de la isla que no aparece en los mapas actuales. " +
@@ -71,18 +71,18 @@ object Story2 {
           "Laura cree que debe ser el camino al observatorio.\n" +
           "Pero antes de cruzar, los exploradores necesitan organizarse.\n"
       ),
-      fondoFase4 = R.drawable.bosque_azul,
+      fondoFase4 = R.drawable.h2_f4_bosque_azul,
       instruccionFase4 = "Tenemos que preparar nuestra expedición. Arrastra las tres tarjetas para colocar los pasos en el orden que consideres correcto",
       // Correct order -> the main will show them in random order
       tarjetas = listOf (
-          Tarjeta("Cuerda", R.drawable.h2_carta_cuerda),     // 1º asegurar el puente
-          Tarjeta("Linterna", R.drawable.h2_carta_linterna), // 2º iluminar el sendero
-          Tarjeta("Brújula", R.drawable.h2_carta_brujula)    // 3º orientarse
+          Tarjeta("Cuerda", R.drawable.h2_f4_carta_cuerda),     // 1º asegurar el puente
+          Tarjeta("Linterna", R.drawable.h2_f4_carta_linterna), // 2º iluminar el sendero
+          Tarjeta("Brújula", R.drawable.h2_f4_carta_brujula)    // 3º orientarse
       ),
       preguntaFase4 = "¿Que crees que encontraremos al otro lado del puente?",
       respuestaFase4 = "¡Seguro que sí! Vamos a organizar y comprobar juntas los pasos",
       comprobarFase4 = "Primero aseguramos el puente con la cuerda, luego usamos la linterna para iluminar el sendero y finalmente consultamos la brújula para seguir la dirección correcta.",
-      fondoFase4Ordenado = R.drawable.h2_result,
+      fondoFase4Ordenado = R.drawable.h2_f4_ordenado,
       fondoFinal = R.drawable.h2_final
       finalFase4 =  "Lo hemos conseguido. El equipo ha conseguido llegar al observatorio. Enhorabuena, hemos descubierto los secretos de la isla."
     )
