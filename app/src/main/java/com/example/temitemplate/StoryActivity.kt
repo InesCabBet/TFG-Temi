@@ -308,6 +308,44 @@ class StoryActivity : TemiActivity() {
         }
     }
 
+    /***************************************
+     * WIDGETS: FASE 4 -> Move and drop
+     ***************************************/
+    private fun setupCards() {
+        puenteGroup = findViewById(R.id.puente_group)
+        slotViews = listOf(
+            findViewById(R.id.slot_1), findViewById(R.id.slot_2), findViewById(R.id.slot_3)
+        )
+        cardViews = listOf (
+            findViewById(R.id.card_1), findViewById(R.id.card_2), findViewById(R.id.slot_3)
+        )
+        val anchoPantalla = resources.displayMetrics.widthPixels
+        val w = (anchoPantalla * TARJETA_ANCHO).toInt()
+        val h = (w / TARJETA_PROPORCION).toInt()
+        val margen = (anchoPantalla * TARJETA_SEPARACION / 2).toInt()
+        (cardViews + slotViews).forEach { v ->
+            val lp = v.layoutParams as LinearLayout.LayoutParams
+            lp.width = w
+            lp.height = h
+            lp.setMargins(margen, margen, margen, margen)
+            v.layoutParams = lp
+        }
+        val cardsRow = findViewById<View>(R.id.cards_row)
+        val slotsRow = findViewById<View>(R.id.solts_row)
+        cardsRow.layoutParams = (cardsRow.layoutParams as ConstraintLayout.LayoutParams)
+            .also { it.verticalBias = FILA_TARJETAS_Y}
+        slotsRow.layoutParams = (slotsRow.layoutParams as ConstraintLayout.LayoutParams)
+            .also { it.verticalBias = FILA_HUECOS_Y}
+        val displayOrder = listOf(1,2,0)
+        cardViews.forEachIndexed { pos, v ->
+            val correctIndex = displayOrder[pos]
+            val t = config.widgets[correctIndex]
+            (v as TextView).text = t.label
+            v.setBackgroundResource(t.image)
+            v.tag = correctIndex
+            setupDrag(v)
+        }
+    }
     /**********************
      * FUNCTIONNALITIES
      **********************/
