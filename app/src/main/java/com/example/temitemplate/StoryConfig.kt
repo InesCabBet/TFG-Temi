@@ -1,3 +1,12 @@
+/**
+ * PROJECT: TFG-TEMI
+ * @author Inés Cabrera Betancor
+ * @start_date: 04 DEC 2026
+ * @finish_date: 13 DEC 2026
+ * @brief Story config file where we determine the things a story
+ * must have to be considered completed
+ */
+
 package com.example.temitemplate
 
 import androidx.annotation.DrawableRes

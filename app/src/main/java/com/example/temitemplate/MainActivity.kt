@@ -1,16 +1,20 @@
+/**
+ * PROJECT: TFG-TEMI
+ * @author Inés Cabrera Betancor
+ * @start_date: 13 DEC 2026
+ * @finish_date: 13 DEC 2026
+ * @brief Main program file -> menu para seleccionar el id del participante
+ * y poner opcion A o B
+ *  Orden A: Historia 1 → Historia 2
+ *  Orden B: Historia 2 → Historia 1
+ */
+
 package com.example.temitemplate
 
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 
-/**
- * MENÚ DEL INVESTIGADOR.
- * Escribes el ID del participante y eliges el orden:
- *   Orden A: Historia 1 → Historia 2
- *   Orden B: Historia 2 → Historia 1
- * (Los ejemplos originales del template están en docs/MainActivity_ejemplos_originales.txt)
- */
 class MainActivity : TemiActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
