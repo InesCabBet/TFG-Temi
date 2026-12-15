@@ -12,7 +12,7 @@
 
 package com.example.temitemplate
 
-object Story2 {
+object Historia2 {
     val config = StoryConfig (
       // FASE 1 -> NARRATION
       fondoFase1 = R.drawable.h2_f1_isla_perdida,
@@ -31,7 +31,7 @@ object Story2 {
       // FASE 2 -> Interaction
       fondoFase2 = R.drawable.h2_f1_isla_perdida,
       instruccionFase2 = "Explora la playa, hay 3 elementos que podrían ayudarnos a encontrar el observatorio. Toca la pantalla para encontrar cada uno e investigar las pistas.",
-      pistas = listOF (
+      pistas = listOf (
           Pista(
             etiqueta = "Mapa",
             imagen = R.drawable.h2_f2_mapa,
@@ -51,7 +51,7 @@ object Story2 {
             popup = "El símbolo señala hacia el interior de la isla.",
             x = 0.97f, y = 0.55f
           ),
-      )
+      ),
       preguntaFase2 = "Ahora que hemos encontrado las tres pistas, ¿cuál crees que nos puede ayudar más a encontrar el observatorio?",
       respuestaFase2 =  "¡Buena observación! Cada descubrimiento puede ayudarnos a encontrar el camino.",
       timeoutFase2 = "Vamos a repasar lo que hemos encontrado",
@@ -80,10 +80,11 @@ object Story2 {
           Tarjeta("Brújula", R.drawable.h2_f4_carta_brujula)    // 3º orientarse
       ),
       preguntaFase4 = "¿Que crees que encontraremos al otro lado del puente?",
-      respuestaFase4 = "¡Seguro que sí! Vamos a organizar y comprobar juntas los pasos",
+      respuestaFase4 = "¡Seguro que sí!",
+      timeoutFase4 = "¡Parece que necesitamos un poco de ayuda para continuar! No pasa nada, vamos a organizar juntos los pasos",
       comprobarFase4 = "Primero aseguramos el puente con la cuerda, luego usamos la linterna para iluminar el sendero y finalmente consultamos la brújula para seguir la dirección correcta.",
       fondoFase4Ordenado = R.drawable.h2_f4_ordenado,
-      fondoFinal = R.drawable.h2_final
+      fondoFinal = R.drawable.h2_final,
       finalFase4 =  "Lo hemos conseguido. El equipo ha conseguido llegar al observatorio. Enhorabuena, hemos descubierto los secretos de la isla."
     )
 }

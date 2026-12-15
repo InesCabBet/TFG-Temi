@@ -11,7 +11,7 @@
  */
 package com.example.temitemplate
 
-object Story1 {
+object Historia1 {
     val config = StoryConfig (
         fondoFase1 = R.drawable.h1_f1,
         narracionFase1 = listOf (
@@ -28,7 +28,7 @@ object Story1 {
         ),
         fondoFase2 = R.drawable.h1_f1,
         instruccionFase2 = "Explora el salón, hay 3 elementos que podrían ayudarnos a resolver el misterio. Toca la pantalla para encontrar cada uno e investigar las pistas.",
-        pistas = listOF (
+        pistas = listOf (
             Pista(
                 etiqueta = "Huella",
                 imagen = R.drawable.h1_f2_huellas,
@@ -47,7 +47,7 @@ object Story1 {
                 popup = "Indica que pertenece al mecanismo de una puerta secreta oculta en la biblioteca.",
                 x = 0.97f, y = 0.55f
             ),
-        )
+        ),
         preguntaFase2 = "Ahora que hemos encontrado las tres pistas, ¿cuál crees que puede ayudar más a descubrir qué pasó?",
         respuestaFase2 = "¡Buena observación! Cada descubrimiento nos acerca un paso más a resolver el misterio.",
         timeoutFase2 = "¡Se nos acaba el tiempo, explorador! No te preocupes, vamos a repasar lo que hemos encontrado.",
@@ -72,9 +72,9 @@ object Story1 {
             "Pero antes de abrir la puerta y cruzar, los detectives tienen que organizarse bien.\n"
         ),
         fondoFase4 = R.drawable.h1_f4_pasillo_amarillo,
-        instruccionesFase4 = "Tenemos que preparar nuestra entrada. Arrastra las tres tarjetas para colocar los pasos en el orden que consideres correcto",
+        instruccionFase4 = "Tenemos que preparar nuestra entrada. Arrastra las tres tarjetas para colocar los pasos en el orden que consideres correcto",
         tarjetas = listOf (
-            Tarjeta("Notas", R.drawable.h1_f4_notas)
+            Tarjeta("Notas", R.drawable.h1_f4_notas),
             Tarjeta("Linterna UV", R.drawable.h1_f4_linterna_uv),
             Tarjeta("Llave dorada", R.drawable.h1_f4_llave),
         ),

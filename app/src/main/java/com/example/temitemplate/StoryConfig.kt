@@ -57,6 +57,7 @@ data class StoryConfig(
     val tarjetas: List<Tarjeta>,     // IMPORTANTE: en el ORDEN CORRECTO (la app las desordena sola)
     val preguntaFase4: String,
     val timeoutFase4: String,
+    val respuestaFase4: String,
     val comprobarFase4: String,
     @DrawableRes val fondoFase4Ordenado: Int,
     @DrawableRes val fondoFinal: Int,

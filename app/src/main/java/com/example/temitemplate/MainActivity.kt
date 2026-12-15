@@ -7,6 +7,7 @@
  * y poner opcion A o B
  *  Orden A: Historia 1 → Historia 2
  *  Orden B: Historia 2 → Historia 1
+ *  & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" connect 10.179.135.78:5555
  */
 
 package com.example.temitemplate
