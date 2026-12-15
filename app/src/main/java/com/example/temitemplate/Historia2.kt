@@ -33,23 +33,23 @@ object Historia2 {
       instruccionFase2 = "Explora la playa, hay 3 elementos que podrían ayudarnos a encontrar el observatorio. Toca la pantalla para encontrar cada uno e investigar las pistas.",
       pistas = listOf (
           Pista(
-            etiqueta = "Mapa",
+            etiqueta = "",
             imagen = R.drawable.h2_f2_mapa,
             popup = "Es un mapa escondido. Muestra una parte del terreno y la ubicación aproximada del puente.",
             x = 0.06f, y = 0.70f// En caso de que lo dibuje fuera abrir en paint y mirar pixeles y dividir por la
             // dimension de ña imagen (960x540) oner el cursor encima de la imagen y te sale ej:29,387
           ),
           Pista(
-            etiqueta = "Piedra",
+            etiqueta = "",
             imagen = R.drawable.h2_f2_piedra,
             popup = "La inscripción contiene una referencia a la antigua ruta.",
             x = 0.85f, y = 0.66f
           ),
           Pista(
-            etiqueta = "Árbol",
+            etiqueta = "",
             imagen = R.drawable.h2_f2_flecha_arbol,
             popup = "El símbolo señala hacia el interior de la isla.",
-            x = 0.97f, y = 0.55f
+            x = 0.98f, y = 0.55f, size = 0.02f
           ),
       ),
       preguntaFase2 = "Ahora que hemos encontrado las tres pistas, ¿cuál crees que nos puede ayudar más a encontrar el observatorio?",
@@ -75,9 +75,9 @@ object Historia2 {
       instruccionFase4 = "Tenemos que preparar nuestra expedición. Arrastra las tres tarjetas para colocar los pasos en el orden que consideres correcto",
       // Correct order -> the main will show them in random order
       tarjetas = listOf (
-          Tarjeta("Cuerda", R.drawable.h2_f4_carta_cuerda),     // 1º asegurar el puente
-          Tarjeta("Linterna", R.drawable.h2_f4_carta_linterna), // 2º iluminar el sendero
-          Tarjeta("Brújula", R.drawable.h2_f4_carta_brujula)    // 3º orientarse
+          Tarjeta("", R.drawable.h2_f4_carta_cuerda),     // 1º asegurar el puente
+          Tarjeta("", R.drawable.h2_f4_carta_linterna), // 2º iluminar el sendero
+          Tarjeta("", R.drawable.h2_f4_carta_brujula)    // 3º orientarse
       ),
       preguntaFase4 = "¿Que crees que encontraremos al otro lado del puente?",
       respuestaFase4 = "¡Seguro que sí!",

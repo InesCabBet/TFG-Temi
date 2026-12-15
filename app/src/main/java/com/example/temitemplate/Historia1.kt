@@ -30,22 +30,22 @@ object Historia1 {
         instruccionFase2 = "Explora el salón, hay 3 elementos que podrían ayudarnos a resolver el misterio. Toca la pantalla para encontrar cada uno e investigar las pistas.",
         pistas = listOf (
             Pista(
-                etiqueta = "Huella",
+                etiqueta = "",
                 imagen = R.drawable.h1_f2_huellas,
                 popup = "Indica que alguien entró recientemente desde el jardín trasero bajo la lluvia.\n",
-                x = 0.06f, y = 0.70f
+                x = 0.06f, y = 0.40f
             ),
             Pista(
-                etiqueta = "Carta",
+                etiqueta = "",
                 imagen = R.drawable.h1_f2_carta,
                 popup = "Muestra el horario escrito a mano con la hora exacta de la desaparición del reloj.\n",
-                x = 0.85f, y = 0.66f
+                x = 0.84f, y = 0.40f
             ),
             Pista(
-                etiqueta = "Llave dorada",
+                etiqueta = "",
                 imagen = R.drawable.h1_f2_llave,
                 popup = "Indica que pertenece al mecanismo de una puerta secreta oculta en la biblioteca.",
-                x = 0.97f, y = 0.55f
+                x = 0.90f, y = 0.80f
             ),
         ),
         preguntaFase2 = "Ahora que hemos encontrado las tres pistas, ¿cuál crees que puede ayudar más a descubrir qué pasó?",
@@ -74,9 +74,9 @@ object Historia1 {
         fondoFase4 = R.drawable.h1_f4_pasillo_amarillo,
         instruccionFase4 = "Tenemos que preparar nuestra entrada. Arrastra las tres tarjetas para colocar los pasos en el orden que consideres correcto",
         tarjetas = listOf (
-            Tarjeta("Notas", R.drawable.h1_f4_notas),
-            Tarjeta("Linterna UV", R.drawable.h1_f4_linterna_uv),
-            Tarjeta("Llave dorada", R.drawable.h1_f4_llave),
+            Tarjeta("", R.drawable.h1_f4_notas),
+            Tarjeta("", R.drawable.h1_f4_linterna_uv),
+            Tarjeta("", R.drawable.h1_f4_llave),
         ),
         preguntaFase4 = "¿Quién crees que estará al otro lado de la puerta?",
         respuestaFase4 = "¡Buena respuesta! Vamos a comprobarlo.",
